@@ -77,19 +77,21 @@
     }
     function run(withSound) {
       var s = X(); if (s.setOn) s.setOn(withSound);
-      g.classList.add("go"); snd.rise(5.6);
-      var lines = LINES[lg()], box = $(".g-line", g);
+      g.classList.add("go"); snd.rise(10);
+      var lines = LINES[lg()], box = $(".g-line", g), t0 = 400;
       lines.forEach(function (txt, k) {
-        gt.at(350 + k * 1450, function () {
+        var dur = 1900 + txt.length * 45, st = Math.min(40, 900 / txt.length);
+        gt.at(t0, function () { box.style.setProperty("--st", st + "ms");
           box.innerHTML = split(txt);
           $$(".ch", box).forEach(function (c) { c.style.setProperty("--x", (Math.random() * 400 - 200) + "px"); c.style.setProperty("--y", (Math.random() * 300 - 150) + "px"); c.style.setProperty("--r", (Math.random() * 120 - 60) + "deg"); });
           box.className = "g-line"; void box.offsetWidth; box.classList.add("in");
           snd.whoosh(); if (/\d/.test(txt)) setTimeout(snd.shimmer, 300);
           warp = k === lines.length - 1 ? 0.03 : 0.004 * (k + 1);
-          if (k < lines.length - 1) gt.at(1100, function () { box.classList.add("out"); snd.glitch(); });
+          if (k < lines.length - 1) gt.at(dur - 550, function () { box.classList.add("out"); snd.glitch(); });
         });
+        t0 += k < lines.length - 1 ? dur : 2300;
       });
-      gt.at(350 + lines.length * 1450, finish);
+      gt.at(t0, finish);
     }
     $(".g-btn", g).addEventListener("click", function () { run(true); });
     $(".g-mute", g).addEventListener("click", function () { run(false); });

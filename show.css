@@ -23,8 +23,8 @@ html.gated, html.gated body { overflow: hidden; }
 .g-line { position: absolute; left: 50%; top: 50%; width: min(92vw, 1100px); transform: translate(-50%, -50%); text-align: center; font: 800 clamp(30px, 6.2vw, 86px)/1.05 var(--h); letter-spacing: -.03em; perspective: 800px; pointer-events: none; }
 .g-line .wd { display: inline-block; white-space: nowrap; }
 .g-line .ch { display: inline-block; opacity: 0; filter: blur(14px); transform: translate3d(var(--x), var(--y), -300px) rotate(var(--r)); }
-.g-line.in .ch { opacity: 1; filter: none; transform: none; transition: transform .8s cubic-bezier(.16,1,.3,1) calc(var(--c) * 22ms), opacity .5s calc(var(--c) * 22ms), filter .7s calc(var(--c) * 22ms); }
-.g-line.out .ch { opacity: 0; filter: blur(10px); transform: translate3d(0, -60px, 200px) skewX(-20deg); transition: all .3s ease-in calc(var(--c) * 8ms); }
+.g-line.in .ch { opacity: 1; filter: none; transform: none; transition: transform 1.2s cubic-bezier(.16,1,.3,1) calc(var(--c) * var(--st, 40ms)), opacity .8s calc(var(--c) * var(--st, 40ms)), filter 1s calc(var(--c) * var(--st, 40ms)); }
+.g-line.out .ch { opacity: 0; filter: blur(10px); transform: translate3d(0, -60px, 200px) skewX(-20deg); transition: all .45s ease-in calc(var(--c) * 10ms); }
 .g-line .hl .ch { background: linear-gradient(180deg, #ffd23f, #ff4d3d); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .g-line.in .hl { animation: hlpulse 1s .5s; }
 @keyframes hlpulse { 40% { transform: scale(1.18); text-shadow: 0 0 40px rgba(255,180,60,.6); } }
