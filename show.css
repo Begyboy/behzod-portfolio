@@ -210,3 +210,28 @@ html.gated, html.gated body { overflow: hidden; }
   .shc:not(.multi) .reels { width: min(62%, 240px); }
   .shc.multi .reels { grid-template-columns: repeat(2, 1fr); }
 }
+.rmeta { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; font-size: 12px; opacity: .9; }
+.shc.multi .reels { grid-template-columns: repeat(3, 1fr); max-width: 760px; }
+@media (max-width: 760px) { .shc.multi .reels { grid-template-columns: repeat(3, 1fr); gap: 8px; } .shc.multi .rinfo b { font-size: 18px; } .shc.multi .rmeta { font-size: 10px; } }
+/* раскадровка: листы целиком, без обрезки и пустот */
+.gal.sheets { grid-template-columns: 1.45fr 1.8fr 1fr; align-items: start; background: none; }
+.gal.sheets img { aspect-ratio: auto; height: auto; object-fit: contain; background: none; }
+@media (max-width: 760px) { .gal.sheets { grid-template-columns: 1fr; } }
+/* видео в сценах: вертикальное целиком, по бокам размытый фон */
+.d-vid .vbg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(22px) brightness(.55); transform: scale(1.15); }
+.d-vid video { position: relative; object-fit: contain; }
+/* сцена Hook: разбор кейса */
+.d-case { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, .78fr) 1.5fr; gap: 16px; padding: 16px; }
+.cph { position: relative; border-radius: 12px; overflow: hidden; background: #000; opacity: 0; transform: translateX(-30px) rotate(-4deg); transition: .7s cubic-bezier(.16,1,.3,1); }
+.cph.on { opacity: 1; transform: none; }
+.cph img { width: 100%; height: 100%; object-fit: cover; }
+.cbadge { position: absolute; left: 8px; bottom: 8px; padding: 3px 9px; border-radius: 99px; background: #ff4d3d; font: 800 12px var(--h); }
+.csteps { display: grid; align-content: center; gap: 10px; min-width: 0; }
+.cst { padding: 9px 12px; border-left: 3px solid #ffd23f; border-radius: 0 10px 10px 0; background: #1a1c24; opacity: 0; transform: translateX(30px); transition: .6s cubic-bezier(.16,1,.3,1); }
+.cst.on { opacity: 1; transform: none; }
+.cst b { font: 700 11px var(--b); letter-spacing: .12em; text-transform: uppercase; color: #ffd23f; }
+.cst p { margin: 3px 0 0; font: 500 clamp(12px, 1.05vw, 14px)/1.4 var(--b); }
+.cres { display: flex; flex-wrap: wrap; gap: 6px 14px; opacity: 0; transition: .5s; font: 600 12px var(--b); }
+.cres.on { opacity: 1; }
+.cres b { font: 800 clamp(16px, 1.6vw, 22px) var(--h); color: #ffd23f; margin-right: 3px; }
+@media (max-width: 820px) { .d-case { gap: 10px; padding: 10px; } .cst { padding: 6px 9px; } .cst p { font-size: 11px; } .cres b { font-size: 15px; } }

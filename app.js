@@ -51,7 +51,8 @@
       var reels = g.reels.map(function (r) {
         var i = k++;
         return '<button class="reel" data-s="reel" data-reel="' + esc(r.id) + '" style="--k:' + i + ';--hue:' + (i * 37 % 360) + '">' + (r.nocover ? '<span class="rcov rph"><span class="rtop">' + esc(t(g.tag)) + '</span></span>' : '<img class="rcov" src="assets/smartavto/r_' + esc(r.id) + '.webp" alt="" loading="lazy" decoding="async">') + '<span class="rplay">▶</span>' +
-          (r.views ? '<span class="rinfo"><b>' + esc(r.views) + '</b><em>' + t(UI.views) + "</em></span>" : "") + "</button>";
+          '<span class="rinfo">' + (r.views ? '<b>' + esc(r.views) + '</b><em>' + t(UI.views) + "</em>" : '<b>♥ ' + esc(r.likes) + '</b><em>' + t({ uz: "layk", ru: "лайков" }) + "</em>") +
+          '<small class="rmeta">' + (r.views ? "<span>♥ " + esc(r.likes) + "</span>" : "") + "<span>💬 " + esc(r.comments) + "</span>" + (r.shares ? "<span>↗ " + esc(r.shares) + "</span>" : "") + "</small></span></button>";
       }).join("");
       return '<article class="shc reveal' + (g.reels.length > 1 ? " multi" : "") + '"><div class="shc-txt"><p class="shc-n">' + String(gi + 1).padStart(2, "0") + " · " + esc(t(g.tag)) + '</p><h4>' + t(g.t) + '</h4><p class="shc-d">' + t(g.d) + '</p><ul class="tags">' +
         g.tools.map(function (x) { return "<li>" + esc(t(x)) + "</li>"; }).join("") + '</ul></div><div class="reels">' + reels + "</div></article>";
@@ -128,7 +129,7 @@
     if (s.type === "videos") h += '<div class="vids">' + s.items.map(function (v) {
       return '<figure data-s="vid"><video src="' + v.src + '" poster="' + v.poster + '" controls playsinline preload="none"></video><figcaption>' + t(v.caption) + "</figcaption></figure>";
     }).join("") + "</div>";
-    if (s.type === "gallery" || s.type === "photos") h += '<div class="gal' + (s.type === "photos" ? " ph" : "") + '">' + s.items.map(function (g) {
+    if (s.type === "gallery" || s.type === "photos") h += '<div class="gal' + (s.type === "photos" ? " ph" : "") + (s.cls ? " " + s.cls : "") + '">' + s.items.map(function (g) {
       var src = t(g.src); return '<figure data-s="' + (s.type === "photos" ? "photo" : "tile") + '"><img src="' + src + '" alt="' + esc(t(g.caption)) + '" loading="lazy" decoding="async" data-full="' + src + '"><figcaption>' + t(g.caption) + "</figcaption></figure>";
     }).join("") + "</div>";
     if (s.type === "audio") h += '<div class="player" data-s="audio"><button class="pp" aria-label="Play">▶</button><canvas class="viz" width="600" height="90"></canvas><audio src="' + s.src + '" preload="none"></audio><p class="note">' + t(s.caption) + "</p></div>";

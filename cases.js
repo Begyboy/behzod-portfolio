@@ -59,22 +59,22 @@ window.OWN = {
       d: { uz: "MrBeast uslubidagi montaj, CapCut’da qo‘lda yig‘ilgan: tez kadr almashinuvi, zum, ovozli urg‘ular va ekrandagi matn. Montaj sur’ati va nutq taqdimoti birgalikda tomoshabinni ushlab turadi — shu hisobiga videolar Reels tavsiyalariga chiqadi.",
            ru: "Монтаж в стиле MrBeast, собранный вручную в CapCut: частая смена кадров, зумы, звуковые акценты и текст на экране. Темп монтажа вместе с подачей речи удерживает зрителя — за счёт этого ролики попадают в рекомендации Reels." },
       tools: ["CapCut", { uz: "qo‘lda montaj", ru: "ручной монтаж" }, { uz: "sound design", ru: "саунд-дизайн" }],
-      reels: [{ id: "DavSxcjNpfG" }, { id: "DadRzZ3iDyx" }, { id: "DaYfIkMOJ8j" }, { id: "DZrnaOpudlk", nocover: true }] },
+      reels: [{ id: "DaYfIkMOJ8j", likes: "4.6K", comments: "65" }, { id: "DadRzZ3iDyx", likes: "277", comments: "8" }, { id: "DavSxcjNpfG", likes: "44", comments: "2" }] },
     { tag: { uz: "Kamera + matn", ru: "Камера + текст" }, t: { uz: "Matn bilan ushlab turish", ru: "Удержание через текст" },
       d: { uz: "Video o‘zim tomonidan kameraga suratga olingan. Murakkab grafikasiz ham u yaxshi ko‘rish yig‘adi: diqqat ekrandagi matn orqali ushlab turiladi — qisqa iboralar nutq ritmida paydo bo‘lib, tomoshabinni oxirigacha olib boradi.",
            ru: "Ролик снят мной на камеру. Даже без сложной графики он набирает хорошие просмотры: внимание удерживается текстом на экране — короткие фразы появляются в ритме речи и ведут зрителя до конца." },
       tools: [{ uz: "kamera", ru: "съёмка" }, { uz: "ekrandagi matn", ru: "текст на экране" }, { uz: "montaj", ru: "монтаж" }],
-      reels: [{ id: "DfrUx0csloh", views: "13K" }] },
+      reels: [{ id: "DfrUx0csloh", views: "13K", likes: "218", comments: "20", shares: "28" }] },
     { tag: "AI", t: { uz: "To‘liq AI bilan yaratilgan video", ru: "Ролик, полностью созданный с ИИ" },
       d: { uz: "2 milliondan ortiq ko‘rish. Jarayon: g‘oya, hook va ssenariy — Claude; asosiy kadrlar lokal kompyuterda ComfyUI (Z-Image) orqali generatsiya qilingan; kadrlar Wan 2.2 va Higgsfield yordamida jonlantirilgan; ovoz — AI-ovoz; montaj, so‘zma-so‘z subtitrlar va tovush — Remotion’da.",
            ru: "Более 2 млн просмотров. Как сделано: идея, хук и сценарий — Claude; ключевые кадры сгенерированы локально в ComfyUI (Z-Image); анимация кадров — Wan 2.2 и Higgsfield; озвучка — AI-голос; монтаж, пословные субтитры и звук — в Remotion." },
       tools: ["Claude", "ComfyUI · Z-Image", "Wan 2.2", "Higgsfield", "Remotion"],
-      reels: [{ id: "DfleaL_hz61", views: "2.1M" }] },
+      reels: [{ id: "DfleaL_hz61", views: "2.1M", likes: "37.5K", comments: "515", shares: "75K" }] },
     { tag: { uz: "Kamera + nutq", ru: "Камера + речь" }, t: { uz: "Nutq va taqdimot", ru: "Речь и подача" },
       d: { uz: "Kameraga o‘zim suratga oldim, ssenariyni yozdim va montaj qildim. Video tavsiyalarga nutq hisobiga chiqdi: aniq taqdimot, mavzuga tez kirish va birinchi soniyalardayoq tomoshabin uchun tushunarli foyda.",
            ru: "Снял на камеру, написал сценарий и смонтировал сам. В рекомендации ролик вывела речь: чёткая подача, быстрый заход в тему и понятная польза для зрителя уже в первые секунды." },
       tools: [{ uz: "ssenariy", ru: "сценарий" }, { uz: "kamera", ru: "съёмка" }, { uz: "montaj", ru: "монтаж" }],
-      reels: [{ id: "Dey3SRgOrte", views: "217K" }] }
+      reels: [{ id: "Dey3SRgOrte", views: "217K", likes: "3.6K", comments: "332", shares: "864" }] }
   ],
   pipeline: [
     { t: { uz: "Trend tahlili", ru: "Анализ трендов" }, d: { uz: "Instagram qidiruvi bo‘yicha o‘z skriptim: layk, izoh, sana. Avto-auditoriya og‘riqlari xotirasi.", ru: "Свой скрипт поиска по Instagram: лайки, комменты, даты. Память болей авто-аудитории." }, tools: "Instagram · Claude" },
@@ -154,7 +154,7 @@ window.CASES = [
           { src: "assets/elcab-turon/s12.webp", caption: { uz: "Oq kabel bobinalari", ru: "Белые бухты" } }
         ] },
       { type: "plan", kicker: { uz: "Kontent-reja", ru: "Контент-план" }, title: { uz: "1 haftalik kontent-reja (IG + TG)", ru: "Контент-план на неделю (IG + TG)" },
-        links: [ { label: { uz: "To‘liq rejani yuklab olish (Excel, CSV)", ru: "Скачать полный план (Excel, CSV)" }, href: "assets/elcab-turon/Quvvat_kontent_reja.csv", download: true } ],
+        links: [ { label: { uz: "To‘liq rejani yuklab olish (Excel)", ru: "Скачать полный план (Excel)" }, href: "assets/elcab-turon/Quvvat_kontent_reja.xlsx", download: true } ],
         note: { uz: "Mantiq: Telegram 09:00 va lenta 10:00 — do‘kondagi eng gavjum soatdan oldin; reels 19:30 — kechki tomosha.", ru: "Логика: Telegram 09:00 и лента 10:00 — до пикового часа в магазине; reels 19:30 — вечерний просмотр." },
         rows: [
           { day: { uz: "Du", ru: "Пн" }, items: { uz: "Aksiya posti · stories-taymer", ru: "Пост-акция · stories-таймер" } },
@@ -208,7 +208,7 @@ window.CASES = [
         items: [ { src: "assets/butcoin/ad.mp4", poster: "assets/butcoin/ad.jpg", caption: { uz: "9:16 · 33 s · suratga olish + montaj", ru: "9:16 · 33 с · съёмка + монтаж" } } ] },
       { type: "videos", kicker: { uz: "Klip", ru: "Клип" }, title: { uz: "Lyric-klip (AI-animatsiya)", ru: "Лирик-клип (AI-анимация)" },
         items: [ { src: "assets/butcoin/clip.mp4", poster: "assets/butcoin/clip.jpg", caption: { uz: "9:16 · AI-animatsiya + matn bit ostida", ru: "9:16 · AI-анимация + текст под бит" } } ] },
-      { type: "photos", kicker: { uz: "Jarayon", ru: "Процесс" }, title: { uz: "Storiboard → 3D previz → brend", ru: "Раскадровка → 3D-превиз → бренд" },
+      { type: "photos", cls: "sheets", kicker: { uz: "Jarayon", ru: "Процесс" }, title: { uz: "Storiboard → 3D previz → brend", ru: "Раскадровка → 3D-превиз → бренд" },
         items: [
           { src: "assets/butcoin/kf_sheet.jpg", caption: { uz: "Kalit kadrlar", ru: "Ключевые кадры" } },
           { src: "assets/butcoin/pv_sheet.jpg", caption: { uz: "Blender previz", ru: "Превиз в Blender" } },
@@ -218,7 +218,7 @@ window.CASES = [
         note: { uz: "Har bir g‘oya uchun — real referens va uning ko‘rishlari, maqsad, ssenariy va kutilgan natija.", ru: "У каждой идеи — реальный референс с просмотрами, цель, сценарий и ожидаемый результат." },
         links: [
           { label: { uz: "Google Sheets’da ochish ↗", ru: "Открыть в Google Sheets ↗" }, href: "https://docs.google.com/spreadsheets/d/1w4y3S0tetYOG532nXobqL9xnj-Nu3x-f-2S5rgUOjO8/edit?gid=673312559#gid=673312559" },
-          { label: { uz: "Jadvalni yuklab olish (Excel, CSV)", ru: "Скачать таблицу (Excel, CSV)" }, href: "assets/butcoin/Butcoin_kontent_reja.csv", download: true } ],
+          { label: { uz: "Jadvalni yuklab olish (Excel)", ru: "Скачать таблицу (Excel)" }, href: "assets/butcoin/Butcoin_kontent_reja.xlsx", download: true } ],
         rows: [
           { day: "1", items: { uz: "«Bu Butcoin-ku?» — kassadagi hazil", ru: "«Это же Butcoin?» — шутка у кассы" } },
           { day: "2", items: { uz: "Yashirin kamera: barista-sommelye", ru: "Скрытая камера: бариста-сомелье" } },

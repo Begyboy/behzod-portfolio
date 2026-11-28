@@ -144,7 +144,7 @@
   var IMG = "assets/smartavto/r_";
   var SCENES = [
     { k: "Trend", t: { uz: "Trendni topaman", ru: "Нахожу тренд" }, d: { uz: "O‘z skriptim Instagram’dan nima «uchayotganini» topadi: layk, izoh, sana.", ru: "Свой скрипт ищет в Instagram, что «залетает»: лайки, комменты, даты." }, tools: ["Instagram", "Python", "Claude"], win: "trend-scan.py", demo: "trend" },
-    { k: "Hook", t: { uz: "Hook yozaman", ru: "Пишу хук" }, d: { uz: "Birinchi 3 soniya hammasini hal qiladi. Ssenariy va hook — Claude bilan.", ru: "Первые 3 секунды решают всё. Сценарий и хук — с Claude." }, tools: ["Claude"], win: "Claude", demo: "chat" },
+    { k: "Hook", t: { uz: "Hook yozaman", ru: "Пишу хук" }, d: { uz: "Birinchi 3 soniya hammasini hal qiladi. Misol — 2.1M ko‘rish yig‘gan video tahlili.", ru: "Первые 3 секунды решают всё. Пример — разбор ролика, набравшего 2.1M." }, tools: ["Hook", { uz: "Ushlab turish", ru: "Удержание" }, { uz: "Izohlarda bahs", ru: "Спор в комментариях" }], win: "Case · 2.1M", demo: "case" },
     { k: "AI-vizual", t: { uz: "Kadr yarataman", ru: "Создаю кадры" }, d: { uz: "Kadrlar o‘z kompyuterimda generatsiya qilinadi — RTX 3060 Ti, pulsiz.", ru: "Кадры генерирую локально на своём ПК — RTX 3060 Ti, бесплатно." }, tools: ["ComfyUI", "Z-Image"], win: "ComfyUI", demo: "comfy" },
     { k: { uz: "Animatsiya", ru: "Анимация" }, t: { uz: "Jonlantiraman", ru: "Оживляю" }, d: { uz: "Bitta rasm — jonli videoga aylanadi.", ru: "Одна картинка превращается в живое видео." }, tools: ["Wan 2.2", "Higgsfield"], win: "Wan 2.2 · image → video", demo: "wan" },
     { k: "Motion", t: { uz: "Motion va 3D", ru: "Моушн и 3D" }, d: { uz: "Grafika, HUD, 3D sahnalar — brend uchun «qimmat» ko‘rinish.", ru: "Графика, HUD, 3D-сцены — «дорогой» вид для бренда." }, tools: ["Blender", "Remotion"], win: "Blender · Remotion", demo: "motion" },
@@ -157,12 +157,18 @@
   var DH = {
     trend: function () { return '<div class="d-search"><b>⌕</b><span class="q"></span><i class="caret"></i></div><div class="d-res">' +
       [["Df8lBvruUll", 810], ["DgOqg5lBk-X", 358], ["DeqzYEPuwCy", 285]].map(function (r) { return '<figure><img src="' + IMG + r[0] + '.webp" alt="" loading="lazy"><figcaption>▶ <b data-to="' + r[1] + '">0</b>K</figcaption></figure>'; }).join("") + '</div><p class="d-tag">🔥 <span>' + T({ uz: "trend topildi", ru: "тренд найден" }) + "</span></p>"; },
-    chat: function () { return '<div class="d-chat"><div class="msg u">' + T({ uz: "Malibu haqida hook yoz — 3 soniyada ushlasin", ru: "Напиши хук про Malibu — чтобы цеплял за 3 секунды" }) + '</div><div class="msg a"><i class="dots"><i></i><i></i><i></i></i><span></span></div></div>'; },
+    case: function () { var st = [
+        ["0–2 s · Hook", { uz: "«Ertalab 10 daqiqa qizdirasizmi?» — har bir haydovchining o‘z javobi bor savol.", ru: "«Прогреваете 10 минут утром?» — вопрос, на который у каждого водителя свой ответ." }],
+        [{ uz: "Keyin · Ushlab turish", ru: "Дальше · Удержание" }, { uz: "Doskada yozib tushuntiraman — tomoshabin fikr qanday rivojlanishini ko‘rib boradi.", ru: "Объясняю, записывая на доске, — зритель следит, как разворачивается мысль." }],
+        ["Final", { uz: "Aniq javob va bahsga sabab — izohlarda muhokama boshlanadi.", ru: "Чёткий ответ и повод поспорить — в комментариях начинается обсуждение." }]];
+      return '<div class="d-case"><div class="cph"><img src="' + IMG + 'DfleaL_hz61.webp" alt=""><span class="cbadge">2.1M ▶</span></div><div class="csteps">' +
+        st.map(function (s) { return '<div class="cst"><b>' + T(s[0]) + "</b><p>" + T(s[1]) + "</p></div>"; }).join("") +
+        '<div class="cres"><span><b data-to="2.1" data-s="M">0</b>' + T({ uz: "ko‘rish", ru: "просм." }) + '</span><span><b data-to="37.5" data-s="K">0</b>♥</span><span><b data-to="515">0</b>💬</span><span><b data-to="75" data-s="K">0</b>↗</span></div></div></div>'; },
     comfy: function () { return '<div class="d-graph"><svg viewBox="0 0 400 260" preserveAspectRatio="none"><path d="M120 60 C170 60 150 130 200 130"/><path d="M120 200 C170 200 150 130 200 130"/><path d="M290 130 C300 130 300 130 310 130"/></svg>' +
       '<div class="nd n1"><b>Prompt</b><span>uzbek cafe, neon, 9:16</span></div><div class="nd n2"><b>Z-Image</b><span>steps 8 · cfg 1</span></div><div class="nd n3"><b>KSampler</b><span class="st">0/8</span></div>' +
       '<div class="nd out"><div class="gen"><img src="assets/butcoin/clip.jpg" alt=""><canvas width="64" height="96"></canvas></div></div></div>'; },
-    wan: function () { return '<div class="d-vid"><video src="assets/butcoin/clip.mp4" poster="assets/butcoin/clip.jpg" muted loop playsinline preload="none"></video><div class="ov"><span>image → video</span><div class="bar"><i></i></div><b>0%</b></div></div>'; },
-    motion: function () { return '<div class="d-vid"><video src="assets/redteam/motion.mp4" poster="assets/redteam/motion.jpg" muted loop playsinline preload="none"></video><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hud"><span>REC ●</span><span class="tc">00:00:00</span></div></div>'; },
+    wan: function () { return '<div class="d-vid"><img class="vbg" src="assets/butcoin/clip.jpg" alt=""><video src="assets/butcoin/clip.mp4" poster="assets/butcoin/clip.jpg" muted loop playsinline preload="none"></video><div class="ov"><span>image → video</span><div class="bar"><i></i></div><b>0%</b></div></div>'; },
+    motion: function () { return '<div class="d-vid"><img class="vbg" src="assets/redteam/motion.jpg" alt=""><video src="assets/redteam/motion.mp4" poster="assets/redteam/motion.jpg" muted loop playsinline preload="none"></video><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hud"><span>REC ●</span><span class="tc">00:00:00</span></div></div>'; },
     edit: function () { var w = T({ uz: "BU MASHINANI OLISHDAN OLDIN KO‘RING", ru: "СМОТРИ ДО ТОГО КАК КУПИШЬ МАШИНУ" }).split(" ");
       return '<div class="d-edit"><div class="ph"><img src="' + IMG + 'DgOqg5lBk-X.webp" alt=""><p class="subs">' + w.map(function (x) { return "<span>" + x + "</span>"; }).join(" ") + '</p></div>' +
         '<div class="tlx"><div class="tr"><i style="--a:0;--b:34"></i><i style="--a:36;--b:30"></i><i style="--a:68;--b:32"></i></div><div class="tr t2"><i style="--a:0;--b:100"></i></div><div class="tr t3">' +
@@ -177,10 +183,10 @@
       tl.every(70, function () { if (i <= txt.length) { q.textContent = txt.slice(0, i++); snd.key(); } });
       $$("figure", el).forEach(function (f, k) { tl.at(1500 + k * 260, function () { f.classList.add("on"); snd.kick(); count($("b", f), +$("b", f).dataset.to, 900, tl); }); });
       tl.at(2600, function () { $(".d-tag", el).classList.add("on"); snd.shimmer(); }); },
-    chat: function (el, tl) { var a = $(".msg.a", el), sp = $("span", a), txt = T({ uz: "«Bakda 2 litr qolsa — nasos kuyadi.» Buni 90% haydovchi bilmaydi 👇", ru: "«2 литра в баке — и насос сгорит.» 90% водителей этого не знают 👇" }), i = 0;
-      tl.at(150, function () { $(".msg.u", el).classList.add("on"); snd.out(); });
-      tl.at(700, function () { a.classList.add("on", "think"); });
-      tl.at(1500, function () { a.classList.remove("think"); tl.every(32, function () { if (i <= txt.length) { sp.textContent = txt.slice(0, i); if (i % 2) snd.key(); i++; } }); }); },
+    case: function (el, tl) { tl.at(100, function () { $(".cph", el).classList.add("on"); snd.kick(); });
+      $$(".cst", el).forEach(function (s, k) { tl.at(600 + k * 900, function () { s.classList.add("on"); snd.note(k + 2); }); });
+      tl.at(3400, function () { var r = $(".cres", el); r.classList.add("on"); snd.whoosh(); $$("b", r).forEach(function (b) { count(b, +b.dataset.to, 1100, tl, b.dataset.s); }); });
+      tl.at(4600, snd.shimmer); },
     comfy: function (el, tl) { var cv = $("canvas", el), c = cv.getContext("2d"), st = $(".st", el), img = $(".gen img", el), step = 0;
       $$(".nd", el).forEach(function (nd, k) { tl.at(k * 220, function () { nd.classList.add("on"); snd.blip(k * 2); }); });
       tl.at(500, function () { el.classList.add("wire"); snd.whoosh(); });
@@ -220,7 +226,7 @@
       return '<section class="sk" id="skills" style="--n:' + N + '"><div class="sk-pin"><div class="sk-num" aria-hidden="true">01</div>' +
         '<div class="sk-head"><p class="badge">' + T({ uz: "NIMA QILA OLAMAN", ru: "ЧТО Я УМЕЮ" }) + '</p><p class="sk-count"><b>01</b> / ' + String(N).padStart(2, "0") + '</p></div><div class="sk-scenes">' +
         SCENES.map(function (s, i) { return '<article class="sc" data-i="' + i + '"><div class="sc-txt"><p class="sc-kick">' + String(i + 1).padStart(2, "0") + " · " + T(s.k) + '</p><h2 class="sc-t">' + split(T(s.t)) + '</h2><p class="sc-d">' + T(s.d) + '</p><ul class="sc-tools">' +
-          s.tools.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ul></div><div class="sc-win"><div class="win"><div class="win-bar"><i></i><i></i><i></i><span>' + s.win + '</span></div><div class="win-body w-' + s.demo + '">' + DH[s.demo]() + "</div></div></div></article>"; }).join("") +
+          s.tools.map(function (x) { return "<li>" + T(x) + "</li>"; }).join("") + '</ul></div><div class="sc-win"><div class="win"><div class="win-bar"><i></i><i></i><i></i><span>' + s.win + '</span></div><div class="win-body w-' + s.demo + '">' + DH[s.demo]() + "</div></div></div></article>"; }).join("") +
         '</div><div class="sk-rail">' + SCENES.map(function (s, i) { return '<button data-go="' + i + '" aria-label="' + (i + 1) + '"></button>'; }).join("") + '</div><div class="sk-bar"><i></i></div>' +
         '<p class="sk-hint">' + T({ uz: "Pastga aylantiring ↓", ru: "Листайте вниз ↓" }) + "</p></div></section>";
     },
