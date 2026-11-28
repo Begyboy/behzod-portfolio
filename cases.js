@@ -59,7 +59,7 @@ window.OWN = {
       d: { uz: "MrBeast uslubidagi montaj, CapCut’da qo‘lda yig‘ilgan: tez kadr almashinuvi, zum, ovozli urg‘ular va ekrandagi matn. Montaj sur’ati va nutq taqdimoti birgalikda tomoshabinni ushlab turadi — shu hisobiga videolar Reels tavsiyalariga chiqadi.",
            ru: "Монтаж в стиле MrBeast, собранный вручную в CapCut: частая смена кадров, зумы, звуковые акценты и текст на экране. Темп монтажа вместе с подачей речи удерживает зрителя — за счёт этого ролики попадают в рекомендации Reels." },
       tools: ["CapCut", { uz: "qo‘lda montaj", ru: "ручной монтаж" }, { uz: "sound design", ru: "саунд-дизайн" }],
-      reels: [{ id: "DaYfIkMOJ8j", likes: "4.6K", comments: "65" }, { id: "DadRzZ3iDyx", likes: "277", comments: "8" }, { id: "DavSxcjNpfG", likes: "44", comments: "2" }] },
+      reels: [{ id: "DaYfIkMOJ8j", views: "479K", likes: "4.6K", comments: "65" }, { id: "DavSxcjNpfG", views: "36.4K", likes: "44", comments: "2" }, { id: "DadRzZ3iDyx", views: "31.4K", likes: "277", comments: "8" }] },
     { tag: { uz: "Kamera + matn", ru: "Камера + текст" }, t: { uz: "Matn bilan ushlab turish", ru: "Удержание через текст" },
       d: { uz: "Video o‘zim tomonidan kameraga suratga olingan. Murakkab grafikasiz ham u yaxshi ko‘rish yig‘adi: diqqat ekrandagi matn orqali ushlab turiladi — qisqa iboralar nutq ritmida paydo bo‘lib, tomoshabinni oxirigacha olib boradi.",
            ru: "Ролик снят мной на камеру. Даже без сложной графики он набирает хорошие просмотры: внимание удерживается текстом на экране — короткие фразы появляются в ритме речи и ведут зрителя до конца." },
