@@ -25,6 +25,27 @@
     kick: function () { o(120, { to: 45, dur: 0.18, vol: 0.12 }); }
   };
 
+  // ---------- фоновая музыка (пианино, бесшовный повтор) ----------
+  var BG = { buf: null, src: null, gain: null, want: false, vol: 0.22 };
+  function bgStart() {
+    var s = X(), ctx = s.ctx && s.ctx(); if (!ctx || !(s.enabled && s.enabled())) return;
+    BG.want = true; if (BG.src) return;
+    var go = function () { if (BG.src || !BG.want) return; var g = ctx.createGain(), src = ctx.createBufferSource();
+      g.gain.setValueAtTime(0.0001, ctx.currentTime); g.gain.exponentialRampToValueAtTime(BG.vol, ctx.currentTime + 2.5); g.connect(s.master());
+      src.buffer = BG.buf; src.loop = true; src.connect(g); src.start(); BG.src = src; BG.gain = g; };
+    if (BG.buf) go(); else fetch("assets/bg/piano.mp3").then(function (r) { return r.arrayBuffer(); })
+      .then(function (a) { return new Promise(function (res, rej) { ctx.decodeAudioData(a, res, rej); }); })
+      .then(function (b) { BG.buf = b; go(); }).catch(function () {});
+  }
+  function bgStop() { BG.want = false; if (!BG.src) return; var c = X().ctx(), g = BG.gain, src = BG.src; BG.src = null;
+    g.gain.setTargetAtTime(0.0001, c.currentTime, 0.3); setTimeout(function () { try { src.stop(); } catch (e) {} }, 1500); }
+  function bgDuck(on) { if (BG.gain) BG.gain.gain.setTargetAtTime(on ? 0.02 : BG.vol, X().ctx().currentTime, 0.4); }
+  addEventListener("soundchange", function () { var s = X(); if (s.enabled && s.enabled()) bgStart(); else bgStop(); });
+  // повторный визит без входа: музыка стартует с первого касания/клика
+  function firstTouch() { ["pointerdown", "keydown", "touchstart"].forEach(function (e) { removeEventListener(e, firstTouch, true); });
+    if (!window.GATE || !document.getElementById("gate")) { var s = X(); if (s.unlock) s.unlock(); bgStart(); } }
+  ["pointerdown", "keydown", "touchstart"].forEach(function (e) { addEventListener(e, firstTouch, true); });
+
   // ---------- таймеры, которые можно разом отменить ----------
   function Timeline() { var ids = [], raf = []; return {
     at: function (ms, fn) { ids.push(setTimeout(fn, ms)); },
@@ -77,6 +98,7 @@
     }
     function run(withSound) {
       var s = X(); if (s.setOn) s.setOn(withSound);
+      if (withSound) bgStart();
       g.classList.add("go"); snd.rise(10);
       var lines = LINES[lg()], box = $(".g-line", g), t0 = 400;
       lines.forEach(function (txt, k) {
@@ -95,7 +117,7 @@
     }
     $(".g-btn", g).addEventListener("click", function () { run(true); });
     $(".g-mute", g).addEventListener("click", function () { run(false); });
-    $(".g-skip", g).addEventListener("click", function () { var s = X(); if (s.unlock) s.unlock(); finish(); });
+    $(".g-skip", g).addEventListener("click", function () { var s = X(); if (s.unlock) s.unlock(); bgStart(); finish(); });
   }
 
   // ======================= СЦЕНЫ =======================
@@ -155,7 +177,7 @@
       tl.every(380, function () { w.forEach(function (x) { x.classList.remove("cur"); }); if (i < w.length) { w[i].classList.add("on", "cur"); snd.blip(i); if (i % 2 === 0) snd.kick(); i++; } else { w.forEach(function (x) { x.classList.remove("on"); }); i = 0; } }); },
     music: function (el, tl) { var au = $("audio", el), cv = $("canvas", el), c = cv.getContext("2d"), tm = $(".tm", el), s = X(), ctx = s.ctx && s.ctx(), an = null, data;
       if (s.on && s.on() && ctx) { if (!au._src) { au._src = ctx.createMediaElementSource(au); au._an = ctx.createAnalyser(); au._an.fftSize = 128; au._src.connect(au._an); au._an.connect(s.master()); }
-        an = au._an; data = new Uint8Array(an.frequencyBinCount); au.volume = 0; au.currentTime = 0; au.play().catch(function () {});
+        an = au._an; data = new Uint8Array(an.frequencyBinCount); au.volume = 0; bgDuck(true); au.currentTime = 0; au.play().catch(function () {});
         var vf = 0; tl.every(60, function () { vf = Math.min(0.55, vf + 0.04); au.volume = vf; }); }
       var t0 = performance.now(), acc = getComputedStyle(root).getPropertyValue("--acc").trim() || "#ffd23f";
       tl.frame(function (t) { c.clearRect(0, 0, 600, 200); var N = 48, bw = 600 / N;
@@ -164,7 +186,7 @@
           if (an) { v = data[Math.floor(k * data.length / N * 0.8)] / 255; } else v = (Math.sin(t / 180 + k * 0.5) * 0.5 + 0.5) * (0.35 + 0.4 * Math.sin(t / 700 + k * 0.17) ** 2);
           var h = 6 + v * 180; c.fillStyle = k % 6 === 0 ? "#ff4d3d" : acc; c.globalAlpha = 0.35 + v * 0.65; c.fillRect(k * bw + 2, (200 - h) / 2, bw - 4, h); }
         c.globalAlpha = 1; var sec = an ? au.currentTime : (t - t0) / 1000; tm.textContent = "0:" + String(Math.floor(sec) % 60).padStart(2, "0"); });
-      return function () { if (!an) return; var v = au.volume, id = setInterval(function () { v = Math.max(0, v - 0.06); au.volume = v; if (v <= 0) { clearInterval(id); au.pause(); } }, 40); }; },
+      return function () { if (!an) return; bgDuck(false); var v = au.volume, id = setInterval(function () { v = Math.max(0, v - 0.06); au.volume = v; if (v <= 0) { clearInterval(id); au.pause(); } }, 40); }; },
     stats: function (el, tl) { var b = $(".bars", el), R = (window.OWN && window.OWN.month && window.OWN.month.reach) || [], mx = Math.max.apply(null, R.concat([1]));
       b.innerHTML = R.map(function (v, i) { return '<i style="--h:' + (v / mx * 100).toFixed(1) + '%;--i:' + i + '"></i>'; }).join("");
       $$(".kp", el).forEach(function (k, i) { tl.at(i * 250, function () { k.classList.add("on"); var e = $("b", k); count(e, +e.dataset.to, 1200, tl, e.dataset.s); }); });

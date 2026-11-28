@@ -104,7 +104,7 @@
     pause: function () { seq([523, 392], 0.05, { dur: 0.1, vol: 0.04 }); },
     page: function () { noise({ f: 300, fto: 1600, dur: 0.35, vol: 0.06, q: 0.7 }); }
   };
-  window.SFX = { play: function (n, a) { if (S[n]) S[n](a); }, unlock: ac, osc: osc, noise: noise, seq: seq, on: function () { return ok(); }, setOn: function (v) { soundOn = v; set("sound", v ? "on" : "off"); icons && icons(); ac(); }, ctx: function () { return ctx; }, master: function () { return master; } };
+  window.SFX = { play: function (n, a) { if (S[n]) S[n](a); }, unlock: ac, osc: osc, noise: noise, seq: seq, on: function () { return ok(); }, enabled: function () { return soundOn; }, setOn: function (v) { soundOn = v; set("sound", v ? "on" : "off"); icons(); ac(); dispatchEvent(new Event("soundchange")); }, ctx: function () { return ctx; }, master: function () { return master; } };
 
   // ======================= ТОСТ =======================
   function toast(msg) {
@@ -133,7 +133,7 @@
     var apply = function () { root.dataset.theme = next; set("theme", next); icons(); };
     if (document.startViewTransition && !reduce) document.startViewTransition(apply); else apply();
   }
-  function toggleSound() { soundOn = !soundOn; set("sound", soundOn ? "on" : "off"); icons(); ac(); S.pop(); toast(soundOn ? L("Ovoz yoqildi 🔊", "Звук включён 🔊") : L("Ovoz o‘chirildi", "Звук выключен")); }
+  function toggleSound() { soundOn = !soundOn; set("sound", soundOn ? "on" : "off"); icons(); ac(); S.pop(); toast(soundOn ? L("Ovoz yoqildi 🔊", "Звук включён 🔊") : L("Ovoz o‘chirildi", "Звук выключен")); dispatchEvent(new Event("soundchange")); }
   if (thm) thm.addEventListener("click", function () { toggleTheme(thm); });
   if (snd) snd.addEventListener("click", toggleSound);
 
