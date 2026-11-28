@@ -261,3 +261,16 @@ nav a:hover::after { transform: scaleX(1); transform-origin: left; }
   .tilt { will-change: auto; }
   .status, .pills button, .ico { backdrop-filter: none; }
 }
+/* просмотр рилса во всплывающем окне */
+html.rv-open, html.rv-open body { overflow: hidden; }
+.rv { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 16px; background: rgba(5,5,8,.88); backdrop-filter: blur(8px); animation: rvin .3s ease-out; }
+.rv.bye { opacity: 0; transition: opacity .3s; }
+@keyframes rvin { from { opacity: 0; } }
+.rv-box { position: relative; width: min(400px, 100%); display: grid; gap: 12px; justify-items: center; animation: rvpop .45s cubic-bezier(.3,1.4,.5,1); }
+@keyframes rvpop { from { transform: scale(.85) translateY(30px); opacity: 0; } }
+.rv-fr { width: 100%; height: min(78svh, 700px); border-radius: 16px; overflow: hidden; background: #fff; }
+.rv-fr iframe { width: 100%; height: 100%; border: 0; display: block; }
+.rv-x { position: absolute; top: -14px; right: -10px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--acc); color: #111; font: 800 16px var(--b); cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+.rv-ig { padding: 10px 18px; border-radius: 99px; background: linear-gradient(90deg, #ffd23f, #ff4d3d); color: #111; font: 700 14px var(--b); text-decoration: none; }
+.phone span { white-space: nowrap; }
+@media (max-width: 820px) { .phone span { font-size: 7px; padding: 2px 6px; left: 6px; top: 6px; letter-spacing: .06em; } .phone b { font-size: 10px; left: 6px; bottom: 6px; padding: 2px 6px; } .rv-x { right: 0; top: -12px; } }

@@ -192,9 +192,15 @@
       return;
     }
     var r = e.target.closest("[data-reel]");
-    if (r && !r.classList.contains("live")) {
-      r.classList.add("live");
-      r.innerHTML = '<iframe src="https://www.instagram.com/reel/' + r.dataset.reel + '/embed/" loading="lazy" allowfullscreen scrolling="no" title="Smart Avto reel"></iframe><a class="iglink" href="https://www.instagram.com/reel/' + r.dataset.reel + '/" target="_blank" rel="noopener">' + t(UI.ig) + "</a>";
+    if (r) {
+      var id = r.dataset.reel, rv = document.createElement("div"), close = function () { rv.classList.add("bye"); document.documentElement.classList.remove("rv-open"); removeEventListener("keydown", esc_); setTimeout(function () { rv.remove(); }, 300); };
+      var esc_ = function (ev) { if (ev.key === "Escape") close(); };
+      rv.className = "rv";
+      rv.innerHTML = '<div class="rv-box"><button class="rv-x" aria-label="Close">✕</button><div class="rv-fr"><iframe src="https://www.instagram.com/reel/' + id + '/embed/" allowfullscreen scrolling="no" title="Smart Avto reel"></iframe></div><a class="rv-ig" href="https://www.instagram.com/reel/' + id + '/" target="_blank" rel="noopener">' + t(UI.ig) + "</a></div>";
+      rv.addEventListener("click", function (ev) { if (ev.target === rv || ev.target.closest(".rv-x")) close(); });
+      addEventListener("keydown", esc_);
+      document.body.appendChild(rv); document.documentElement.classList.add("rv-open");
+      if (window.SFX) SFX.play("lbopen");
       return;
     }
     var img = e.target.closest("img[data-full]");
