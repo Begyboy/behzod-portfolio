@@ -53,16 +53,28 @@ window.OWN = {
     reach: [39620,42964,21594,19858,13755,11364,10048,24829,25240,22372,18414,31560,559635,421112,629088,240707,156822,144852,135929,159344,140905,86325,105023,150507,71119,32548,30529,33987,30750,228436],
     from: "29.10", to: "27.11"
   },
-  // Топ-ролики разного характера. id = код из ссылки instagram.com/reel/<id>/
-  reels: [
-    { id: "DfleaL_hz61", views: "2.1M", shares: "75K", date: "11.11", nocover: true },
-    { id: "Dfj5MQmuHpI", views: "810K", shares: "11K", date: "10.11" },
-    { id: "DeqzYEPuwCy", views: "358K", shares: "5.7K", date: "19.10" },
-    { id: "DgOqg5lBk-X", views: "285K", shares: "1.1K", date: "27.11" },
-    { id: "Df_5UI6u7RQ", views: "257K", shares: "5.9K", date: "21.11" },
-    { id: "Dey3SRgOrte", views: "217K", shares: "864", date: "22.10" },
-    { id: "Dfi2m1LCysG", views: "206K", shares: "1.3K", date: "10.11" },
-    { id: "Df8lBvruUll", views: "125K", shares: "3.8K", date: "20.11" }
+  // Примеры работ по подходам. id = код из ссылки instagram.com/reel/<id>/ ; обложка assets/smartavto/r_<id>.webp
+  showcase: [
+    { tag: "CapCut", t: { uz: "Dinamik montaj", ru: "Динамичный монтаж" },
+      d: { uz: "MrBeast uslubidagi montaj, CapCut’da qo‘lda yig‘ilgan: tez kadr almashinuvi, zum, ovozli urg‘ular va ekrandagi matn. Montaj sur’ati va nutq taqdimoti birgalikda tomoshabinni ushlab turadi — shu hisobiga videolar Reels tavsiyalariga chiqadi.",
+           ru: "Монтаж в стиле MrBeast, собранный вручную в CapCut: частая смена кадров, зумы, звуковые акценты и текст на экране. Темп монтажа вместе с подачей речи удерживает зрителя — за счёт этого ролики попадают в рекомендации Reels." },
+      tools: ["CapCut", { uz: "qo‘lda montaj", ru: "ручной монтаж" }, { uz: "sound design", ru: "саунд-дизайн" }],
+      reels: [{ id: "DavSxcjNpfG" }, { id: "DadRzZ3iDyx" }, { id: "DaYfIkMOJ8j" }, { id: "DZrnaOpudlk", nocover: true }] },
+    { tag: { uz: "Kamera + matn", ru: "Камера + текст" }, t: { uz: "Matn bilan ushlab turish", ru: "Удержание через текст" },
+      d: { uz: "Video o‘zim tomonidan kameraga suratga olingan. Murakkab grafikasiz ham u yaxshi ko‘rish yig‘adi: diqqat ekrandagi matn orqali ushlab turiladi — qisqa iboralar nutq ritmida paydo bo‘lib, tomoshabinni oxirigacha olib boradi.",
+           ru: "Ролик снят мной на камеру. Даже без сложной графики он набирает хорошие просмотры: внимание удерживается текстом на экране — короткие фразы появляются в ритме речи и ведут зрителя до конца." },
+      tools: [{ uz: "kamera", ru: "съёмка" }, { uz: "ekrandagi matn", ru: "текст на экране" }, { uz: "montaj", ru: "монтаж" }],
+      reels: [{ id: "DfrUx0csloh", views: "13K" }] },
+    { tag: "AI", t: { uz: "To‘liq AI bilan yaratilgan video", ru: "Ролик, полностью созданный с ИИ" },
+      d: { uz: "2 milliondan ortiq ko‘rish. Jarayon: g‘oya, hook va ssenariy — Claude; asosiy kadrlar lokal kompyuterda ComfyUI (Z-Image) orqali generatsiya qilingan; kadrlar Wan 2.2 va Higgsfield yordamida jonlantirilgan; ovoz — AI-ovoz; montaj, so‘zma-so‘z subtitrlar va tovush — Remotion’da.",
+           ru: "Более 2 млн просмотров. Как сделано: идея, хук и сценарий — Claude; ключевые кадры сгенерированы локально в ComfyUI (Z-Image); анимация кадров — Wan 2.2 и Higgsfield; озвучка — AI-голос; монтаж, пословные субтитры и звук — в Remotion." },
+      tools: ["Claude", "ComfyUI · Z-Image", "Wan 2.2", "Higgsfield", "Remotion"],
+      reels: [{ id: "DfleaL_hz61", views: "2.1M" }] },
+    { tag: { uz: "Kamera + nutq", ru: "Камера + речь" }, t: { uz: "Nutq va taqdimot", ru: "Речь и подача" },
+      d: { uz: "Kameraga o‘zim suratga oldim, ssenariyni yozdim va montaj qildim. Video tavsiyalarga nutq hisobiga chiqdi: aniq taqdimot, mavzuga tez kirish va birinchi soniyalardayoq tomoshabin uchun tushunarli foyda.",
+           ru: "Снял на камеру, написал сценарий и смонтировал сам. В рекомендации ролик вывела речь: чёткая подача, быстрый заход в тему и понятная польза для зрителя уже в первые секунды." },
+      tools: [{ uz: "ssenariy", ru: "сценарий" }, { uz: "kamera", ru: "съёмка" }, { uz: "montaj", ru: "монтаж" }],
+      reels: [{ id: "Dey3SRgOrte", views: "217K" }] }
   ],
   pipeline: [
     { t: { uz: "Trend tahlili", ru: "Анализ трендов" }, d: { uz: "Instagram qidiruvi bo‘yicha o‘z skriptim: layk, izoh, sana. Avto-auditoriya og‘riqlari xotirasi.", ru: "Свой скрипт поиска по Instagram: лайки, комменты, даты. Память болей авто-аудитории." }, tools: "Instagram · Claude" },

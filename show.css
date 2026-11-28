@@ -192,3 +192,21 @@ html.gated, html.gated body { overflow: hidden; }
 @keyframes lithead { 30% { text-shadow: 0 0 30px rgba(255,220,120,.9); filter: brightness(1.4); } }
 .own.lit .reel { animation-name: litin; }
 @keyframes litin { 30% { box-shadow: inset 0 0 0 3px #ffd23f, inset 0 0 40px rgba(255,210,63,.6); filter: brightness(1.35); } }
+
+/* ===== Примеры работ (showcase) ===== */
+.sc-list { display: grid; gap: 22px; margin-top: 22px; }
+.shc { display: grid; grid-template-columns: 1.25fr minmax(220px, 300px); gap: clamp(18px, 3vw, 40px); align-items: center; padding: clamp(18px, 2.6vw, 32px); border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(160deg, var(--bg2), transparent 70%); position: relative; overflow: hidden; }
+.shc::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--g1), var(--acc2)); }
+.shc.multi { grid-template-columns: 1fr; }
+.shc .reels { margin-top: 0; }
+.shc:not(.multi) .reels { grid-template-columns: 1fr; }
+.shc-n { margin: 0 0 10px; font: 700 12px var(--b); letter-spacing: .22em; text-transform: uppercase; color: var(--acc-t); }
+.shc h4 { margin: 0; font: 800 clamp(24px, 3vw, 38px)/1.05 var(--h); letter-spacing: -.02em; }
+.shc-d { margin: 14px 0 0; max-width: 640px; color: var(--mut); font-size: clamp(15px, 1.2vw, 17px); line-height: 1.65; }
+.shc .tags { margin-top: 16px; }
+.shc .rph { background: linear-gradient(160deg, #ff8a3d, #ff4d3d 55%, #1a1c24); }
+@media (max-width: 760px) {
+  .shc { grid-template-columns: 1fr; }
+  .shc:not(.multi) .reels { width: min(62%, 240px); }
+  .shc.multi .reels { grid-template-columns: repeat(2, 1fr); }
+}

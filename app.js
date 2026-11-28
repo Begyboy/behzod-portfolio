@@ -11,9 +11,9 @@
     back: { uz: "← Bosh sahifa", ru: "← На главную" },
     tz: { uz: "TEST TOPSHIRIQ", ru: "ТЕСТОВОЕ ЗАДАНИЕ" },
     own: { uz: "O‘Z LOYIHAM · ASOSCHI", ru: "МОЙ ПРОЕКТ · ОСНОВАТЕЛЬ" },
-    top: { uz: "Eng ko‘p ko‘rilgan reels", ru: "Самые просматриваемые reels" },
+    top: { uz: "Ish namunalari", ru: "Примеры работ" },
     reach_d: { uz: "Kunlik qamrov — ikki reels «uchgan» kunlar ko‘rinib turibdi", ru: "Охват по дням — видно дни, когда «залетели» reels" },
-    top_s: { uz: "Bosing — video shu yerda ochiladi.", ru: "Нажмите — ролик откроется прямо здесь." },
+    top_s: { uz: "To‘rt yondashuv — to‘rt xil natija. Videoni bosing, u shu yerda ochiladi.", ru: "Четыре подхода — четыре разных результата. Нажмите на ролик, он откроется прямо здесь." },
     views: { uz: "ko‘rish", ru: "просмотров" }, shares: { uz: "ulashish", ru: "репостов" },
     cycle: { uz: "Bitta video qanday tug‘iladi", ru: "Как рождается один ролик" },
     cycle_s: { uz: "To‘liq sikl — hammasini o‘zim qilaman, AI bilan tezlashtiraman.", ru: "Полный цикл — всё делаю сам, ускоряю с AI." },
@@ -46,9 +46,15 @@
   }
 
   function reelCards() {
-    return '<div class="reels">' + O.reels.map(function (r, i) {
-      return '<button class="reel" data-s="reel" data-reel="' + esc(r.id) + '" style="--k:' + i + ';--hue:' + (i * 37 % 360) + '"' + (r.nocover ? ' data-top="1"' : '') + '>' + (r.nocover ? '<span class="rcov rph"><span class="rtop">TOP-1</span></span>' : '<img class="rcov" src="assets/smartavto/r_' + esc(r.id) + '.webp" alt="" loading="lazy" decoding="async">') + '<span class="rk">#' + (i + 1) + '</span><span class="rplay">▶</span>' +
-        '<span class="rinfo"><b>' + esc(r.views) + '</b><em>' + t(UI.views) + '</em><small>' + esc(r.shares) + " " + t(UI.shares) + " · " + esc(r.date) + "</small></span></button>";
+    var k = 0;
+    return '<div class="sc-list">' + (O.showcase || []).map(function (g, gi) {
+      var reels = g.reels.map(function (r) {
+        var i = k++;
+        return '<button class="reel" data-s="reel" data-reel="' + esc(r.id) + '" style="--k:' + i + ';--hue:' + (i * 37 % 360) + '">' + (r.nocover ? '<span class="rcov rph"><span class="rtop">' + esc(t(g.tag)) + '</span></span>' : '<img class="rcov" src="assets/smartavto/r_' + esc(r.id) + '.webp" alt="" loading="lazy" decoding="async">') + '<span class="rplay">▶</span>' +
+          (r.views ? '<span class="rinfo"><b>' + esc(r.views) + '</b><em>' + t(UI.views) + "</em></span>" : "") + "</button>";
+      }).join("");
+      return '<article class="shc reveal' + (g.reels.length > 1 ? " multi" : "") + '"><div class="shc-txt"><p class="shc-n">' + String(gi + 1).padStart(2, "0") + " · " + esc(t(g.tag)) + '</p><h4>' + t(g.t) + '</h4><p class="shc-d">' + t(g.d) + '</p><ul class="tags">' +
+        g.tools.map(function (x) { return "<li>" + esc(t(x)) + "</li>"; }).join("") + '</ul></div><div class="reels">' + reels + "</div></article>";
     }).join("") + "</div>";
   }
 
