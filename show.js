@@ -26,7 +26,8 @@
   };
 
   // ---------- фоновая музыка (пианино, бесшовный повтор) ----------
-  var BG = { buf: null, src: null, gain: null, want: false, vol: 0.22 };
+  var BG = { buf: null, src: null, gain: null, want: false, vol: 0.11 };
+  function bgVol(v) { BG.vol = v; if (BG.gain) BG.gain.gain.setTargetAtTime(v, X().ctx().currentTime, 0.8); }
   function bgStart() {
     var s = X(), ctx = s.ctx && s.ctx(); if (!ctx || !(s.enabled && s.enabled())) return;
     BG.want = true; if (BG.src) return;
@@ -111,13 +112,13 @@
     var gt = Timeline(), finished = false;
     function finish() {
       if (finished) return; finished = true; gt.clear();
-      g.classList.add("open"); snd.hit(); root.classList.add("ready"); root.classList.remove("gated"); scrollTo(0, 0);
+      g.classList.add("open"); snd.hit(); bgVol(0.11); root.classList.add("ready"); root.classList.remove("gated"); scrollTo(0, 0);
       try { sessionStorage.setItem("intro", "1"); } catch (e) {}
       setTimeout(function () { gon = false; g.remove(); }, 1300);
     }
     function run(withSound) {
       var s = X(); if (s.setOn) s.setOn(withSound);
-      if (withSound) bgStart();
+      if (withSound) { BG.vol = 0.22; bgStart(); }
       g.classList.add("go"); snd.rise(10);
       var lines = LINES[lg()], box = $(".g-line", g), t0 = 400;
       lines.forEach(function (txt, k) {
