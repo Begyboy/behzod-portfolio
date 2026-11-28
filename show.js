@@ -30,10 +30,10 @@
   function bgVol(v) { BG.vol = v; if (BG.gain) BG.gain.gain.setTargetAtTime(v, X().ctx().currentTime, 0.8); }
   function bgStart() {
     var s = X(), ctx = s.ctx && s.ctx(); if (!ctx || !(s.enabled && s.enabled())) return;
-    BG.want = true; if (BG.src) return;
+    if (BG.done) return; BG.want = true; if (BG.src) return;
     var go = function () { if (BG.src || !BG.want) return; var g = ctx.createGain(), src = ctx.createBufferSource();
       g.gain.setValueAtTime(0.0001, ctx.currentTime); g.gain.exponentialRampToValueAtTime(BG.vol, ctx.currentTime + 2.5); g.connect(s.master());
-      src.buffer = BG.buf; src.loop = true; src.connect(g); src.start(); BG.src = src; BG.gain = g; };
+      src.buffer = BG.buf; src.connect(g); src.onended = function () { if (BG.src === src) { BG.src = null; BG.done = true; } }; src.start(); BG.src = src; BG.gain = g; };
     if (BG.buf) go(); else fetch("assets/bg/piano.mp3").then(function (r) { return r.arrayBuffer(); })
       .then(function (a) { return new Promise(function (res, rej) { ctx.decodeAudioData(a, res, rej); }); })
       .then(function (b) { BG.buf = b; go(); }).catch(function () {});
