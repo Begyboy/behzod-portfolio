@@ -107,8 +107,7 @@
         '<div class="cbody"><p class="meta">' + esc(c.client) + " · " + c.year + '</p><h3>' + t(c.title) + '</h3>' + (c.short ? '<p>' + t(c.short) + '</p>' : '') +
         '<ul class="tags">' + c.tags.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul><span class="go">' + t(UI.open) + "</span></div></a>";
     });
-    h += '<div class="card folder ghost"><span class="tab">TZ-' + String(window.CASES.length + 1).padStart(2, "0") + '</span><div class="cbody"><h3>+</h3><p>' + t(UI.soon) + "</p></div></div></div>";
-    h += "</section>";
+    h += "</div></section>";
     app.innerHTML = h;
 
   }

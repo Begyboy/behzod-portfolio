@@ -46,8 +46,8 @@
     try { history.scrollRestoration = "manual"; } catch (e) {}
     scrollTo(0, 0); root.classList.add("gated");
     var LINES = {
-      uz: ["Har kuni — millionlab videolar.", "Ko‘pchiligini 1 soniyada o‘tkazib yuborishadi.", "Meniki esa — 2.1M ko‘rish.", "Tanishing."],
-      ru: ["Каждый день — миллионы роликов.", "Большинство пролистывают за секунду.", "А мои — 2.1M просмотров.", "Знакомьтесь."]
+      uz: ["Reels’ning birinchi 3 soniyasi — hook.", "Hook ushlamasa — video o‘tkazib yuboriladi.", "Keyin — ushlab turish: har 2–3 soniyada yangi kadr, savol yoki burilish.", "Oxirida — sabab: ulashish, izoh yoki saqlash.", "Tanishing."],
+      ru: ["Первые 3 секунды рилса — это хук.", "Не зацепил — ролик пролистнут.", "Дальше — удержание: каждые 2–3 секунды новый кадр, вопрос или поворот.", "В конце — повод: репост, комментарий или сохранение.", "Знакомьтесь."]
     };
     var g = document.createElement("div"); g.id = "gate";
     g.innerHTML = '<canvas class="g-fx"></canvas><div class="g-start"><p class="g-kick">BEHZOD · PORTFOLIO · 2026</p>' +
@@ -80,7 +80,7 @@
       g.classList.add("go"); snd.rise(10);
       var lines = LINES[lg()], box = $(".g-line", g), t0 = 400;
       lines.forEach(function (txt, k) {
-        var dur = 1900 + txt.length * 45, st = Math.min(40, 900 / txt.length);
+        var dur = 1800 + txt.length * 38, st = Math.min(40, 900 / txt.length);
         gt.at(t0, function () { box.style.setProperty("--st", st + "ms");
           box.innerHTML = split(txt);
           $$(".ch", box).forEach(function (c) { c.style.setProperty("--x", (Math.random() * 400 - 200) + "px"); c.style.setProperty("--y", (Math.random() * 300 - 150) + "px"); c.style.setProperty("--r", (Math.random() * 120 - 60) + "deg"); });
