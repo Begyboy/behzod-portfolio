@@ -177,3 +177,18 @@ html.gated, html.gated body { overflow: hidden; }
   .d-stats { grid-template-columns: 1fr 1fr 1fr; padding: 12px; } .kp { padding: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .sk { height: auto; } .sk-pin { position: relative; height: auto; } .sc { position: relative; visibility: visible; } .sc .ch, .sc .win, .sc-d, .sc-tools li, .sc-kick { opacity: 1 !important; transform: none !important; clip-path: none !important; } }
+
+/* ===== Smart Avto: фары ===== */
+.headl { position: fixed; inset: 0; z-index: 110; pointer-events: none; }
+.headl i { position: absolute; top: 50%; width: 70vmax; height: 70vmax; margin: -35vmax 0 0 -35vmax; border-radius: 50%; mix-blend-mode: screen; opacity: 0;
+  background: radial-gradient(circle, #fff 0, rgba(255,250,220,.95) 6%, rgba(255,230,150,.45) 22%, rgba(255,200,80,.12) 45%, transparent 68%); animation: beam 1.5s ease-out forwards; }
+.headl i:first-child { left: 22%; } .headl i:last-child { left: 78%; }
+@keyframes beam { 0% { opacity: 0; transform: scale(.4); } 7% { opacity: 1; transform: scale(1); } 15% { opacity: .15; } 22% { opacity: 1; transform: scale(1.08); } 40% { opacity: .85; } 100% { opacity: 0; transform: scale(1.3); } }
+.own.lit .stats div, .own.lit .reel, .own.lit .huge { animation: litup 1.1s ease-out both; }
+.own.lit .stats div:nth-child(2) { animation-delay: .1s; } .own.lit .stats div:nth-child(3) { animation-delay: .2s; } .own.lit .stats div:nth-child(4) { animation-delay: .3s; }
+.own.lit .reel { animation-delay: calc(.35s + var(--k, 0) * 80ms); }
+@keyframes litup { 0% { box-shadow: 0 0 0 rgba(255,210,63,0); filter: brightness(1); } 30% { box-shadow: 0 0 0 2px #ffd23f, 0 0 40px rgba(255,210,63,.65); filter: brightness(1.35); } 100% { box-shadow: 0 0 0 rgba(255,210,63,0); filter: brightness(1); } }
+.own.lit .huge { animation-name: lithead; }
+@keyframes lithead { 30% { text-shadow: 0 0 30px rgba(255,220,120,.9); filter: brightness(1.4); } }
+.own.lit .reel { animation-name: litin; }
+@keyframes litin { 30% { box-shadow: inset 0 0 0 3px #ffd23f, inset 0 0 40px rgba(255,210,63,.6); filter: brightness(1.35); } }

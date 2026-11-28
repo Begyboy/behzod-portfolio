@@ -46,6 +46,25 @@
     if (!window.GATE || !document.getElementById("gate")) { var s = X(); if (s.unlock) s.unlock(); bgStart(); } }
   ["pointerdown", "keydown", "touchstart"].forEach(function (e) { addEventListener(e, firstTouch, true); });
 
+  // ---------- «бип-бип, Smart Avto» + вспышка фар ----------
+  var BIP = { buf: null, busy: false, auto: false };
+  function bipSound() {
+    var s = X(), ctx = s.ctx && s.ctx(); if (!ctx || !(s.enabled && s.enabled())) return;
+    var play = function () { var g = ctx.createGain(), src = ctx.createBufferSource(); g.gain.value = 0.9; g.connect(s.master()); src.buffer = BIP.buf; src.connect(g); src.start();
+      bgDuck(true); setTimeout(function () { bgDuck(false); }, 2500); };
+    if (BIP.buf) play(); else fetch("assets/bg/bipbip.mp3").then(function (r) { return r.arrayBuffer(); })
+      .then(function (a) { return new Promise(function (res, rej) { ctx.decodeAudioData(a, res, rej); }); }).then(function (b) { BIP.buf = b; play(); }).catch(function () {});
+  }
+  function smartAvto() {
+    if (BIP.busy || reduce) return; BIP.busy = true; bipSound();
+    var h = document.createElement("div"); h.className = "headl"; h.innerHTML = "<i></i><i></i>"; body.appendChild(h);
+    var own = document.getElementById("own");
+    setTimeout(function () { if (own) own.classList.add("lit"); }, 550);
+    setTimeout(function () { h.remove(); }, 1600);
+    setTimeout(function () { if (own) own.classList.remove("lit"); BIP.busy = false; }, 3200);
+  }
+  document.addEventListener("click", function (e) { if (e.target.closest('a[href="#own"], .ownhead')) setTimeout(smartAvto, 350); });
+
   // ---------- таймеры, которые можно разом отменить ----------
   function Timeline() { var ids = [], raf = []; return {
     at: function (ms, fn) { ids.push(setTimeout(fn, ms)); },
@@ -207,6 +226,8 @@
     mount: function () {
       if (cur.onScroll) { removeEventListener("scroll", cur.onScroll); removeEventListener("resize", cur.onScroll); }
       if (cur.stop) cur.stop(); if (cur.tl) cur.tl.clear();
+      var oh = document.querySelector("#own .ownhead");
+      if (oh && !BIP.auto && "IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting && !BIP.auto) { BIP.auto = true; io.disconnect(); smartAvto(); } }, { threshold: 0.6 }); io.observe(oh); }
       var sec = document.getElementById("skills"); if (!sec) return;
       var sc = $$(".sc", sec), N = sc.length, num = $(".sk-num", sec), cnt = $(".sk-count b", sec), bar = $(".sk-bar i", sec), dots = $$(".sk-rail button", sec), idx = -1, ticking = false;
       function go(i) {
