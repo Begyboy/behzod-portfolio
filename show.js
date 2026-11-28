@@ -200,7 +200,7 @@
       tl.frame(function (t) { var s = (t - t0) / 1000; tc.textContent = "00:" + String(Math.floor(s) % 60).padStart(2, "0") + ":" + String(Math.floor(s * 25) % 25).padStart(2, "0"); });
       return function () { v.pause(); v.currentTime = 0; }; },
     edit: function (el, tl) { var w = $$(".subs span", el), i = 0; el.classList.add("play");
-      tl.every(380, function () { w.forEach(function (x) { x.classList.remove("cur"); }); if (i < w.length) { w[i].classList.add("on", "cur"); snd.blip(i); if (i % 2 === 0) snd.kick(); i++; } else { w.forEach(function (x) { x.classList.remove("on"); }); i = 0; } }); },
+      tl.every(380, function () { w.forEach(function (x) { x.classList.remove("now"); }); if (i < w.length) { w[i].classList.add("on", "now"); snd.blip(i); if (i % 2 === 0) snd.kick(); i++; } else { w.forEach(function (x) { x.classList.remove("on"); }); i = 0; } }); },
     music: function (el, tl) { var au = $("audio", el), cv = $("canvas", el), c = cv.getContext("2d"), tm = $(".tm", el), s = X(), ctx = s.ctx && s.ctx(), an = null, data;
       if (s.on && s.on() && ctx) { if (!au._src) { au._src = ctx.createMediaElementSource(au); au._an = ctx.createAnalyser(); au._an.fftSize = 128; au._src.connect(au._an); au._an.connect(s.master()); }
         an = au._an; data = new Uint8Array(an.frequencyBinCount); au.volume = 0; bgDuck(true); au.currentTime = 0; au.play().catch(function () {});
